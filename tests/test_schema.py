@@ -86,7 +86,7 @@ def test_table_exists(cursor, table_name):
     assert result is not None, (f"Missing Table: {table_name}")
 
 
-@pytest.mark.parametrize("table_name", "columns", EXPECTED_TABLES.items())
+@pytest.mark.parametrize("table_name, columns", EXPECTED_TABLES.items())
 def test_table_columns(cursor, table_name, columns):
     cursor.execute('''
         PRAGMA table_info(?)

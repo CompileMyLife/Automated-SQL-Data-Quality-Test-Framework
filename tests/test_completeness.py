@@ -73,16 +73,19 @@ TABLE_FIELDS = {
             ]
     }
 
-# TODO
-@pytest.mark.parametrize("table_name", "columns", TABLE_FIELDS.items())
-def test_table_columns_complete(cursor, table_name, columns):
-    for column in columns:
-        cursor.execute('''
-            SELECT COUNT(*) FROM ? WHERE ? IS NULL
-        ''', (column,))
+@pytest.mark.parametrize("table_name, column", [
+            (table_name, column)
+            for table_name, columns in TABLE_FIELDS.items()
+            for column in columns
+        ]
+    )
+def test_table_columns_complete(cursor, table_name, column):
+    cursor.execute(f'''
+        SELECT COUNT(*) FROM {table_name} WHERE {column} IS NULL
+    ''')
 
-        null_count = cursor.fetchone()[0]
+    null_count = cursor.fetchone()[0]
 
-        assert null_count == 0, (
-                f"{table_name}.{column} contains {null_count} NULL values"
-            )
+    assert null_count == 0, (
+            f"{table_name}.{column} contains {null_count} NULL values"
+        )

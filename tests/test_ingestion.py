@@ -13,7 +13,7 @@ EXPECTED_TABLE_COUNTS = {
         }
     }
 
-@pytest.mark.parametrize("table_name", "record_count", EXPECTED_TABLE_COUNTS.items())
+@pytest.mark.parametrize("table_name, record_count", EXPECTED_TABLE_COUNTS.items())
 def test_record_count(cursor, table_name, record_count):
     cursor.execute('''
         SELECT COUNT(*) FROM ?
