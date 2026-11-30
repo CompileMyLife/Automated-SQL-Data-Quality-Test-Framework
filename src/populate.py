@@ -66,4 +66,4 @@ def loadData():
     populateDB(db_path, conn)
 
 if __name__ == "__main__":
-    laodData()
+    loadData()
