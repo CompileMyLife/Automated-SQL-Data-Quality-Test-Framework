@@ -1,6 +1,8 @@
 import pytest
 import sqlite3
 
+pytestmark = pytest.mark.smoke
+
 def test_db_connection(dbConnection):
     assert dbConnection is not None
 

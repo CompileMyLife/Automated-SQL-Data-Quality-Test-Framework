@@ -1,0 +1,359 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="17" skipped="0" tests="117" time="8.203" timestamp="2026-11-29T17:23:56.884041-08:00" hostname="Ibrahims-MacBook-Pro.local"><testcase classname="tests.test_business_rules" name="test_delivered_order_has_timestamp" time="0.028"><failure message="AssertionError: Found 8 delivered orders without a delivery timestamp&#10;assert not [('2d1e2d5bf4dc7227b3bfebb81328c15f',), ('f5dd62b788049ad9fc0526e3ad11a097',), ('2ebdfc4f15f23b91474edf87475f108e',), ('e69f75a717d64fc5ecdfae42b2e8e086',), ('0d3268bad9b086af767785e3f0fc0133',), ('2d858f451373b04fb5c984a1cc2defaf',), ...]">cursor = &lt;sqlite3.Cursor object at 0x10e868140&gt;
+
+    def test_delivered_order_has_timestamp(cursor):
+        cursor.execute('''
+            SELECT order_id FROM orders WHERE order_status = 'delivered'
+            AND order_delivered_customer_date IS NULL
+        ''')
+    
+        invalid_orders = cursor.fetchall()
+    
+&gt;       assert not invalid_orders, (
+                f"Found {len(invalid_orders)} delivered orders without a delivery timestamp"
+            )
+E       AssertionError: Found 8 delivered orders without a delivery timestamp
+E       assert not [('2d1e2d5bf4dc7227b3bfebb81328c15f',), ('f5dd62b788049ad9fc0526e3ad11a097',), ('2ebdfc4f15f23b91474edf87475f108e',), ('e69f75a717d64fc5ecdfae42b2e8e086',), ('0d3268bad9b086af767785e3f0fc0133',), ('2d858f451373b04fb5c984a1cc2defaf',), ...]
+
+tests/test_business_rules.py:13: AssertionError</failure></testcase><testcase classname="tests.test_business_rules" name="test_delivered_orders_have_items" time="0.356" /><testcase classname="tests.test_completeness" name="test_table_columns_complete[customers-customer_id]" time="0.011" /><testcase classname="tests.test_completeness" name="test_table_columns_complete[customers-customer_unique_id]" time="0.012" /><testcase classname="tests.test_completeness" name="test_table_columns_complete[customers-customer_zip_code_prefix]" time="0.013" /><testcase classname="tests.test_completeness" name="test_table_columns_complete[customers-customer_city]" time="0.017" /><testcase classname="tests.test_completeness" name="test_table_columns_complete[customers-customer_state]" time="0.021" /><testcase classname="tests.test_completeness" name="test_table_columns_complete[orders-order_id]" time="0.030" /><testcase classname="tests.test_completeness" name="test_table_columns_complete[orders-customer_id]" time="0.028" /><testcase classname="tests.test_completeness" name="test_table_columns_complete[orders-order_status]" time="0.032" /><testcase classname="tests.test_completeness" name="test_table_columns_complete[orders-order_purchase_timestamp]" time="0.035" /><testcase classname="tests.test_completeness" name="test_table_columns_complete[orders-order_approved_at]" time="0.026"><failure message="AssertionError: orders.order_approved_at contains 160 NULL values&#10;assert 160 == 0">cursor = &lt;sqlite3.Cursor object at 0x10e888640&gt;, table_name = 'orders', column = 'order_approved_at'
+
+    @pytest.mark.parametrize("table_name, column", [
+                (table_name, column)
+                for table_name, columns in TABLE_FIELDS.items()
+                for column in columns
+            ]
+        )
+    def test_table_columns_complete(cursor, table_name, column):
+        cursor.execute(f'''
+            SELECT COUNT(*) FROM {table_name} WHERE {column} IS NULL
+        ''')
+    
+        null_count = cursor.fetchone()[0]
+    
+&gt;       assert null_count == 0, (
+                f"{table_name}.{column} contains {null_count} NULL values"
+            )
+E       AssertionError: orders.order_approved_at contains 160 NULL values
+E       assert 160 == 0
+
+tests/test_completeness.py:91: AssertionError</failure></testcase><testcase classname="tests.test_completeness" name="test_table_columns_complete[orders-order_delivered_carrier_date]" time="0.023"><failure message="AssertionError: orders.order_delivered_carrier_date contains 1783 NULL values&#10;assert 1783 == 0">cursor = &lt;sqlite3.Cursor object at 0x10e888c40&gt;, table_name = 'orders', column = 'order_delivered_carrier_date'
+
+    @pytest.mark.parametrize("table_name, column", [
+                (table_name, column)
+                for table_name, columns in TABLE_FIELDS.items()
+                for column in columns
+            ]
+        )
+    def test_table_columns_complete(cursor, table_name, column):
+        cursor.execute(f'''
+            SELECT COUNT(*) FROM {table_name} WHERE {column} IS NULL
+        ''')
+    
+        null_count = cursor.fetchone()[0]
+    
+&gt;       assert null_count == 0, (
+                f"{table_name}.{column} contains {null_count} NULL values"
+            )
+E       AssertionError: orders.order_delivered_carrier_date contains 1783 NULL values
+E       assert 1783 == 0
+
+tests/test_completeness.py:91: AssertionError</failure></testcase><testcase classname="tests.test_completeness" name="test_table_columns_complete[orders-order_delivered_customer_date]" time="0.022"><failure message="AssertionError: orders.order_delivered_customer_date contains 2965 NULL values&#10;assert 2965 == 0">cursor = &lt;sqlite3.Cursor object at 0x10e889040&gt;, table_name = 'orders', column = 'order_delivered_customer_date'
+
+    @pytest.mark.parametrize("table_name, column", [
+                (table_name, column)
+                for table_name, columns in TABLE_FIELDS.items()
+                for column in columns
+            ]
+        )
+    def test_table_columns_complete(cursor, table_name, column):
+        cursor.execute(f'''
+            SELECT COUNT(*) FROM {table_name} WHERE {column} IS NULL
+        ''')
+    
+        null_count = cursor.fetchone()[0]
+    
+&gt;       assert null_count == 0, (
+                f"{table_name}.{column} contains {null_count} NULL values"
+            )
+E       AssertionError: orders.order_delivered_customer_date contains 2965 NULL values
+E       assert 2965 == 0
+
+tests/test_completeness.py:91: AssertionError</failure></testcase><testcase classname="tests.test_completeness" name="test_table_columns_complete[orders-order_estimated_delivery_date]" time="0.021" /><testcase classname="tests.test_completeness" name="test_table_columns_complete[order_items-order_id]" time="0.024" /><testcase classname="tests.test_completeness" name="test_table_columns_complete[order_items-order_item_id]" time="0.029" /><testcase classname="tests.test_completeness" name="test_table_columns_complete[order_items-product_id]" time="0.035" /><testcase classname="tests.test_completeness" name="test_table_columns_complete[order_items-seller_id]" time="0.033" /><testcase classname="tests.test_completeness" name="test_table_columns_complete[order_items-shipping_limit_date]" time="0.024" /><testcase classname="tests.test_completeness" name="test_table_columns_complete[order_items-price]" time="0.023" /><testcase classname="tests.test_completeness" name="test_table_columns_complete[order_items-freight_value]" time="0.030" /><testcase classname="tests.test_completeness" name="test_table_columns_complete[order_payments-order_id]" time="0.016" /><testcase classname="tests.test_completeness" name="test_table_columns_complete[order_payments-payment_sequential]" time="0.012" /><testcase classname="tests.test_completeness" name="test_table_columns_complete[order_payments-payment_type]" time="0.016" /><testcase classname="tests.test_completeness" name="test_table_columns_complete[order_payments-payment_installments]" time="0.013" /><testcase classname="tests.test_completeness" name="test_table_columns_complete[order_payments-payment_value]" time="0.021" /><testcase classname="tests.test_completeness" name="test_table_columns_complete[order_reviews-review_id]" time="0.034" /><testcase classname="tests.test_completeness" name="test_table_columns_complete[order_reviews-order_id]" time="0.026" /><testcase classname="tests.test_completeness" name="test_table_columns_complete[order_reviews-review_score]" time="0.028" /><testcase classname="tests.test_completeness" name="test_table_columns_complete[order_reviews-review_comment_title]" time="0.025"><failure message="AssertionError: order_reviews.review_comment_title contains 87656 NULL values&#10;assert 87656 == 0">cursor = &lt;sqlite3.Cursor object at 0x10e8b2340&gt;, table_name = 'order_reviews', column = 'review_comment_title'
+
+    @pytest.mark.parametrize("table_name, column", [
+                (table_name, column)
+                for table_name, columns in TABLE_FIELDS.items()
+                for column in columns
+            ]
+        )
+    def test_table_columns_complete(cursor, table_name, column):
+        cursor.execute(f'''
+            SELECT COUNT(*) FROM {table_name} WHERE {column} IS NULL
+        ''')
+    
+        null_count = cursor.fetchone()[0]
+    
+&gt;       assert null_count == 0, (
+                f"{table_name}.{column} contains {null_count} NULL values"
+            )
+E       AssertionError: order_reviews.review_comment_title contains 87656 NULL values
+E       assert 87656 == 0
+
+tests/test_completeness.py:91: AssertionError</failure></testcase><testcase classname="tests.test_completeness" name="test_table_columns_complete[order_reviews-review_comment_message]" time="0.023"><failure message="AssertionError: order_reviews.review_comment_message contains 58247 NULL values&#10;assert 58247 == 0">cursor = &lt;sqlite3.Cursor object at 0x10e8b2dc0&gt;, table_name = 'order_reviews', column = 'review_comment_message'
+
+    @pytest.mark.parametrize("table_name, column", [
+                (table_name, column)
+                for table_name, columns in TABLE_FIELDS.items()
+                for column in columns
+            ]
+        )
+    def test_table_columns_complete(cursor, table_name, column):
+        cursor.execute(f'''
+            SELECT COUNT(*) FROM {table_name} WHERE {column} IS NULL
+        ''')
+    
+        null_count = cursor.fetchone()[0]
+    
+&gt;       assert null_count == 0, (
+                f"{table_name}.{column} contains {null_count} NULL values"
+            )
+E       AssertionError: order_reviews.review_comment_message contains 58247 NULL values
+E       assert 58247 == 0
+
+tests/test_completeness.py:91: AssertionError</failure></testcase><testcase classname="tests.test_completeness" name="test_table_columns_complete[order_reviews-review_creation_date]" time="0.024" /><testcase classname="tests.test_completeness" name="test_table_columns_complete[order_reviews-review_answer_timestamp]" time="0.024" /><testcase classname="tests.test_completeness" name="test_table_columns_complete[products-product_id]" time="0.004" /><testcase classname="tests.test_completeness" name="test_table_columns_complete[products-product_category_name]" time="0.006"><failure message="AssertionError: products.product_category_name contains 610 NULL values&#10;assert 610 == 0">cursor = &lt;sqlite3.Cursor object at 0x10e8c0540&gt;, table_name = 'products', column = 'product_category_name'
+
+    @pytest.mark.parametrize("table_name, column", [
+                (table_name, column)
+                for table_name, columns in TABLE_FIELDS.items()
+                for column in columns
+            ]
+        )
+    def test_table_columns_complete(cursor, table_name, column):
+        cursor.execute(f'''
+            SELECT COUNT(*) FROM {table_name} WHERE {column} IS NULL
+        ''')
+    
+        null_count = cursor.fetchone()[0]
+    
+&gt;       assert null_count == 0, (
+                f"{table_name}.{column} contains {null_count} NULL values"
+            )
+E       AssertionError: products.product_category_name contains 610 NULL values
+E       assert 610 == 0
+
+tests/test_completeness.py:91: AssertionError</failure></testcase><testcase classname="tests.test_completeness" name="test_table_columns_complete[products-product_name_lenght]" time="0.006"><failure message="AssertionError: products.product_name_lenght contains 610 NULL values&#10;assert 610 == 0">cursor = &lt;sqlite3.Cursor object at 0x10e8c14c0&gt;, table_name = 'products', column = 'product_name_lenght'
+
+    @pytest.mark.parametrize("table_name, column", [
+                (table_name, column)
+                for table_name, columns in TABLE_FIELDS.items()
+                for column in columns
+            ]
+        )
+    def test_table_columns_complete(cursor, table_name, column):
+        cursor.execute(f'''
+            SELECT COUNT(*) FROM {table_name} WHERE {column} IS NULL
+        ''')
+    
+        null_count = cursor.fetchone()[0]
+    
+&gt;       assert null_count == 0, (
+                f"{table_name}.{column} contains {null_count} NULL values"
+            )
+E       AssertionError: products.product_name_lenght contains 610 NULL values
+E       assert 610 == 0
+
+tests/test_completeness.py:91: AssertionError</failure></testcase><testcase classname="tests.test_completeness" name="test_table_columns_complete[products-product_description_lenght]" time="0.011"><failure message="AssertionError: products.product_description_lenght contains 610 NULL values&#10;assert 610 == 0">cursor = &lt;sqlite3.Cursor object at 0x10e8c1840&gt;, table_name = 'products', column = 'product_description_lenght'
+
+    @pytest.mark.parametrize("table_name, column", [
+                (table_name, column)
+                for table_name, columns in TABLE_FIELDS.items()
+                for column in columns
+            ]
+        )
+    def test_table_columns_complete(cursor, table_name, column):
+        cursor.execute(f'''
+            SELECT COUNT(*) FROM {table_name} WHERE {column} IS NULL
+        ''')
+    
+        null_count = cursor.fetchone()[0]
+    
+&gt;       assert null_count == 0, (
+                f"{table_name}.{column} contains {null_count} NULL values"
+            )
+E       AssertionError: products.product_description_lenght contains 610 NULL values
+E       assert 610 == 0
+
+tests/test_completeness.py:91: AssertionError</failure></testcase><testcase classname="tests.test_completeness" name="test_table_columns_complete[products-product_photos_qty]" time="0.012"><failure message="AssertionError: products.product_photos_qty contains 610 NULL values&#10;assert 610 == 0">cursor = &lt;sqlite3.Cursor object at 0x10e8c2dc0&gt;, table_name = 'products', column = 'product_photos_qty'
+
+    @pytest.mark.parametrize("table_name, column", [
+                (table_name, column)
+                for table_name, columns in TABLE_FIELDS.items()
+                for column in columns
+            ]
+        )
+    def test_table_columns_complete(cursor, table_name, column):
+        cursor.execute(f'''
+            SELECT COUNT(*) FROM {table_name} WHERE {column} IS NULL
+        ''')
+    
+        null_count = cursor.fetchone()[0]
+    
+&gt;       assert null_count == 0, (
+                f"{table_name}.{column} contains {null_count} NULL values"
+            )
+E       AssertionError: products.product_photos_qty contains 610 NULL values
+E       assert 610 == 0
+
+tests/test_completeness.py:91: AssertionError</failure></testcase><testcase classname="tests.test_completeness" name="test_table_columns_complete[products-product_weight_g]" time="0.009"><failure message="AssertionError: products.product_weight_g contains 2 NULL values&#10;assert 2 == 0">cursor = &lt;sqlite3.Cursor object at 0x10e8c2e40&gt;, table_name = 'products', column = 'product_weight_g'
+
+    @pytest.mark.parametrize("table_name, column", [
+                (table_name, column)
+                for table_name, columns in TABLE_FIELDS.items()
+                for column in columns
+            ]
+        )
+    def test_table_columns_complete(cursor, table_name, column):
+        cursor.execute(f'''
+            SELECT COUNT(*) FROM {table_name} WHERE {column} IS NULL
+        ''')
+    
+        null_count = cursor.fetchone()[0]
+    
+&gt;       assert null_count == 0, (
+                f"{table_name}.{column} contains {null_count} NULL values"
+            )
+E       AssertionError: products.product_weight_g contains 2 NULL values
+E       assert 2 == 0
+
+tests/test_completeness.py:91: AssertionError</failure></testcase><testcase classname="tests.test_completeness" name="test_table_columns_complete[products-product_length_cm]" time="0.012"><failure message="AssertionError: products.product_length_cm contains 2 NULL values&#10;assert 2 == 0">cursor = &lt;sqlite3.Cursor object at 0x10e8c3bc0&gt;, table_name = 'products', column = 'product_length_cm'
+
+    @pytest.mark.parametrize("table_name, column", [
+                (table_name, column)
+                for table_name, columns in TABLE_FIELDS.items()
+                for column in columns
+            ]
+        )
+    def test_table_columns_complete(cursor, table_name, column):
+        cursor.execute(f'''
+            SELECT COUNT(*) FROM {table_name} WHERE {column} IS NULL
+        ''')
+    
+        null_count = cursor.fetchone()[0]
+    
+&gt;       assert null_count == 0, (
+                f"{table_name}.{column} contains {null_count} NULL values"
+            )
+E       AssertionError: products.product_length_cm contains 2 NULL values
+E       assert 2 == 0
+
+tests/test_completeness.py:91: AssertionError</failure></testcase><testcase classname="tests.test_completeness" name="test_table_columns_complete[products-product_height_cm]" time="0.009"><failure message="AssertionError: products.product_height_cm contains 2 NULL values&#10;assert 2 == 0">cursor = &lt;sqlite3.Cursor object at 0x10e8f86c0&gt;, table_name = 'products', column = 'product_height_cm'
+
+    @pytest.mark.parametrize("table_name, column", [
+                (table_name, column)
+                for table_name, columns in TABLE_FIELDS.items()
+                for column in columns
+            ]
+        )
+    def test_table_columns_complete(cursor, table_name, column):
+        cursor.execute(f'''
+            SELECT COUNT(*) FROM {table_name} WHERE {column} IS NULL
+        ''')
+    
+        null_count = cursor.fetchone()[0]
+    
+&gt;       assert null_count == 0, (
+                f"{table_name}.{column} contains {null_count} NULL values"
+            )
+E       AssertionError: products.product_height_cm contains 2 NULL values
+E       assert 2 == 0
+
+tests/test_completeness.py:91: AssertionError</failure></testcase><testcase classname="tests.test_completeness" name="test_table_columns_complete[products-product_width_cm]" time="0.009"><failure message="AssertionError: products.product_width_cm contains 2 NULL values&#10;assert 2 == 0">cursor = &lt;sqlite3.Cursor object at 0x10e8f8340&gt;, table_name = 'products', column = 'product_width_cm'
+
+    @pytest.mark.parametrize("table_name, column", [
+                (table_name, column)
+                for table_name, columns in TABLE_FIELDS.items()
+                for column in columns
+            ]
+        )
+    def test_table_columns_complete(cursor, table_name, column):
+        cursor.execute(f'''
+            SELECT COUNT(*) FROM {table_name} WHERE {column} IS NULL
+        ''')
+    
+        null_count = cursor.fetchone()[0]
+    
+&gt;       assert null_count == 0, (
+                f"{table_name}.{column} contains {null_count} NULL values"
+            )
+E       AssertionError: products.product_width_cm contains 2 NULL values
+E       assert 2 == 0
+
+tests/test_completeness.py:91: AssertionError</failure></testcase><testcase classname="tests.test_completeness" name="test_table_columns_complete[sellers-seller_id]" time="0.002" /><testcase classname="tests.test_completeness" name="test_table_columns_complete[sellers-seller_zip_code_prefix]" time="0.002" /><testcase classname="tests.test_completeness" name="test_table_columns_complete[sellers-seller_city]" time="0.003" /><testcase classname="tests.test_completeness" name="test_table_columns_complete[sellers-seller_state]" time="0.003" /><testcase classname="tests.test_completeness" name="test_table_columns_complete[geolocation-geolocation_zip_code_prefix]" time="0.104" /><testcase classname="tests.test_completeness" name="test_table_columns_complete[geolocation-geolocation_lat]" time="0.086" /><testcase classname="tests.test_completeness" name="test_table_columns_complete[geolocation-geolocation_lng]" time="0.085" /><testcase classname="tests.test_completeness" name="test_table_columns_complete[geolocation-geolocation_city]" time="0.090" /><testcase classname="tests.test_completeness" name="test_table_columns_complete[geolocation-geolocation_state]" time="0.092" /><testcase classname="tests.test_completeness" name="test_table_columns_complete[product_category_name_translation-product_category_name]" time="0.001" /><testcase classname="tests.test_completeness" name="test_table_columns_complete[product_category_name_translation-product_category_name_english]" time="0.001" /><testcase classname="tests.test_connection" name="test_db_connection" time="0.001" /><testcase classname="tests.test_connection" name="test_query_execution" time="0.001" /><testcase classname="tests.test_connection" name="test_db_integrity" time="0.377" /><testcase classname="tests.test_data_validity" name="test_value_range[order_reviews-review_score-1-5]" time="0.023" /><testcase classname="tests.test_data_validity" name="test_value_range[geolocation-geolocation_lat--90-90]" time="0.173" /><testcase classname="tests.test_data_validity" name="test_value_range[geolocation-geolocation_lng--180-180]" time="0.165" /><testcase classname="tests.test_data_validity" name="test_non_negative_values[order_items-price]" time="0.022" /><testcase classname="tests.test_data_validity" name="test_non_negative_values[order_items-freight_value]" time="0.023" /><testcase classname="tests.test_data_validity" name="test_non_negative_values[order_payments-payment_value]" time="0.017" /><testcase classname="tests.test_data_validity" name="test_non_negative_values[order_payments-payment_installments]" time="0.015" /><testcase classname="tests.test_data_validity" name="test_valid_order_status" time="0.057" /><testcase classname="tests.test_defect_detection" name="test_detect_invalid_review_score[-1]" time="0.003" /><testcase classname="tests.test_defect_detection" name="test_detect_invalid_review_score[0]" time="0.002" /><testcase classname="tests.test_defect_detection" name="test_detect_invalid_review_score[6]" time="0.005" /><testcase classname="tests.test_defect_detection" name="test_detect_invalid_review_score[8]" time="0.003" /><testcase classname="tests.test_defect_detection" name="test_detect_invalid_review_score[None]" time="0.003" /><testcase classname="tests.test_defect_detection" name="test_no_false_positives" time="0.004" /><testcase classname="tests.test_ingestion" name="test_record_count[customers-99441]" time="0.015" /><testcase classname="tests.test_ingestion" name="test_record_count[orders-99441]" time="0.028" /><testcase classname="tests.test_ingestion" name="test_record_count[order_items-112650]" time="0.014" /><testcase classname="tests.test_ingestion" name="test_record_count[order_payments-103886]" time="0.008" /><testcase classname="tests.test_ingestion" name="test_record_count[order_reviews-99224]" time="0.014" /><testcase classname="tests.test_ingestion" name="test_record_count[products-32951]" time="0.003" /><testcase classname="tests.test_ingestion" name="test_record_count[sellers-3095]" time="0.004" /><testcase classname="tests.test_ingestion" name="test_record_count[geolocation-1000163]" time="0.054" /><testcase classname="tests.test_ingestion" name="test_record_count[product_category_name_translation-71]" time="0.003" /><testcase classname="tests.test_performance" name="test_order_join_performance" time="0.692" /><testcase classname="tests.test_reconciliation" name="test_order_payment_reconciliation" time="1.373"><failure message="AssertionError: Found 374 orders with payment reconciliation discrepancies&#10;[+1 more line; full report in element text]">cursor = &lt;sqlite3.Cursor object at 0x10e912140&gt;
+
+    def test_order_payment_reconciliation(cursor):
+        cursor.execute('''
+            WITH item_totals AS (
+                SELECT order_id, SUM(price + freight_value) AS expected_total FROM order_items
+                GROUP BY order_id
+            ),
+    
+            payment_totals AS (
+                SELECT order_id, SUM(payment_value) AS actual_total FROM order_payments
+                GROUP BY order_id
+            )
+    
+            SELECT
+                i.order_id,
+                i.expected_total,
+                p.actual_total,
+                ABS(i.expected_total - p.actual_total) AS difference
+                FROM item_totals as i JOIN payment_totals AS p ON i.order_id = p.order_id
+                JOIN orders AS o ON i.order_id = o.order_id
+                WHERE o.order_status = 'delivered'
+                    AND ABS(i.expected_total - p.actual_total) &gt; 0.01
+        ''')
+    
+        mismatches = cursor.fetchall()
+    
+&gt;       assert not mismatches, (
+                f"Found {len(mismatches)} orders with payment reconciliation discrepancies"
+            )
+E       AssertionError: Found 374 orders with payment reconciliation discrepancies
+E       assert not [('00789ce015e7e5791c7914f32bb4fad4', 168.83, 190.81, 21.97999999999999), ('016726239765c18f66826453f39c64e3', 235.13, 265.77, 30.639999999999986), ('01e51b7c3025655646143d09b911e1d7', 33.1, 35.02, 1.9200000000000017), ('028aa7c930356788f861ed1b7f984819', 57.53, 62.94, 5.409999999999997), ('02f4dd90ba0feb8ec394cac05862d2b5', 130.96, 141.65, 10.689999999999998), ('033ccfbdfc4d29677b7e1e6df3a82820', 59.96, 69.25999999999999, 9.29999999999999), ...]
+
+tests/test_reconciliation.py:30: AssertionError</failure></testcase><testcase classname="tests.test_referential_integrity" name="test_referential_integrity[customers-orders-customer_id]" time="0.434" /><testcase classname="tests.test_referential_integrity" name="test_referential_integrity[products-order_items-product_id]" time="0.207" /><testcase classname="tests.test_referential_integrity" name="test_referential_integrity[orders-order_reviews-order_id]" time="0.436" /><testcase classname="tests.test_referential_integrity" name="test_referential_integrity[orders-order_items-order_id]" time="0.372" /><testcase classname="tests.test_referential_integrity" name="test_referential_integrity[orders-order_payments-order_id]" time="0.426" /><testcase classname="tests.test_referential_integrity" name="test_referential_integrity[sellers-order_items-seller_id]" time="0.123" /><testcase classname="tests.test_schema" name="test_table_exists[customers]" time="0.001" /><testcase classname="tests.test_schema" name="test_table_exists[orders]" time="0.001" /><testcase classname="tests.test_schema" name="test_table_exists[order_items]" time="0.001" /><testcase classname="tests.test_schema" name="test_table_exists[order_payments]" time="0.001" /><testcase classname="tests.test_schema" name="test_table_exists[order_reviews]" time="0.001" /><testcase classname="tests.test_schema" name="test_table_exists[products]" time="0.001" /><testcase classname="tests.test_schema" name="test_table_exists[sellers]" time="0.001" /><testcase classname="tests.test_schema" name="test_table_exists[geolocation]" time="0.001" /><testcase classname="tests.test_schema" name="test_table_exists[product_category_name_translation]" time="0.001" /><testcase classname="tests.test_schema" name="test_table_columns[customers-columns0]" time="0.001" /><testcase classname="tests.test_schema" name="test_table_columns[orders-columns1]" time="0.001" /><testcase classname="tests.test_schema" name="test_table_columns[order_items-columns2]" time="0.002" /><testcase classname="tests.test_schema" name="test_table_columns[order_payments-columns3]" time="0.003" /><testcase classname="tests.test_schema" name="test_table_columns[order_reviews-columns4]" time="0.004" /><testcase classname="tests.test_schema" name="test_table_columns[products-columns5]" time="0.002" /><testcase classname="tests.test_schema" name="test_table_columns[sellers-columns6]" time="0.001" /><testcase classname="tests.test_schema" name="test_table_columns[geolocation-columns7]" time="0.002" /><testcase classname="tests.test_schema" name="test_table_columns[product_category_name_translation-columns8]" time="0.002" /><testcase classname="tests.test_temporal_integrity" name="test_timestamp_sequence[order_purchase_timestamp-order_approved_at]" time="0.082" /><testcase classname="tests.test_temporal_integrity" name="test_timestamp_sequence[order_approved_at-order_delivered_carrier_date]" time="0.069"><failure message="AssertionError: Found 1359 orders where order_delivered_carrier_date precedes order_approved_at&#10;assert not [('dcb36b511fcac050b97cd5c05de84dc3',), ('688052146432ef8253587b930b01a06d',), ('58d4c4747ee059eeeb865b349b41f53a',), ('412fccb2b44a99b36714bca3fef8ad7b',), ('56a4ac10a4a8f2ba7693523bb439eede',), ('32e4fa9bb468884309b58b9348de70c3',), ...]">cursor = &lt;sqlite3.Cursor object at 0x10e955440&gt;, earlier_date = 'order_approved_at', later_date = 'order_delivered_carrier_date'
+
+    @pytest.mark.parametrize("earlier_date, later_date", TIMESTAMP_SEQUENCES)
+    def test_timestamp_sequence(cursor, earlier_date, later_date):
+        cursor.execute(f'''
+            SELECT order_id FROM orders WHERE {earlier_date} IS NOT NULL
+            AND {later_date} IS NOT NULL
+            AND datetime({later_date}) &lt; datetime({earlier_date})
+        ''')
+    
+        invalid_orders = cursor.fetchall()
+    
+&gt;       assert not invalid_orders, (
+                f"Found {len(invalid_orders)} orders where {later_date} precedes {earlier_date}"
+            )
+E       AssertionError: Found 1359 orders where order_delivered_carrier_date precedes order_approved_at
+E       assert not [('dcb36b511fcac050b97cd5c05de84dc3',), ('688052146432ef8253587b930b01a06d',), ('58d4c4747ee059eeeb865b349b41f53a',), ('412fccb2b44a99b36714bca3fef8ad7b',), ('56a4ac10a4a8f2ba7693523bb439eede',), ('32e4fa9bb468884309b58b9348de70c3',), ...]
+
+tests/test_temporal_integrity.py:23: AssertionError</failure></testcase><testcase classname="tests.test_temporal_integrity" name="test_timestamp_sequence[order_delivered_carrier_date-order_delivered_customer_date]" time="0.075"><failure message="AssertionError: Found 23 orders where order_delivered_customer_date precedes order_delivered_carrier_date&#10;assert not [('a1abeb653a4d4cd1e142ccb8c82cd069',), ('383aa8b2724fe452d9ccd9934a8c628b',), ('cb1134f9010d242e9515ad1c78ec0c39',), ('dceb62e8fa94b46006c9554fed743df0',), ('5f9d46795c3126674e52becb3a1a517f',), ('8c78d01de3a9009e23d6877a7cc9be20',), ...]">cursor = &lt;sqlite3.Cursor object at 0x10e955dc0&gt;, earlier_date = 'order_delivered_carrier_date', later_date = 'order_delivered_customer_date'
+
+    @pytest.mark.parametrize("earlier_date, later_date", TIMESTAMP_SEQUENCES)
+    def test_timestamp_sequence(cursor, earlier_date, later_date):
+        cursor.execute(f'''
+            SELECT order_id FROM orders WHERE {earlier_date} IS NOT NULL
+            AND {later_date} IS NOT NULL
+            AND datetime({later_date}) &lt; datetime({earlier_date})
+        ''')
+    
+        invalid_orders = cursor.fetchall()
+    
+&gt;       assert not invalid_orders, (
+                f"Found {len(invalid_orders)} orders where {later_date} precedes {earlier_date}"
+            )
+E       AssertionError: Found 23 orders where order_delivered_customer_date precedes order_delivered_carrier_date
+E       assert not [('a1abeb653a4d4cd1e142ccb8c82cd069',), ('383aa8b2724fe452d9ccd9934a8c628b',), ('cb1134f9010d242e9515ad1c78ec0c39',), ('dceb62e8fa94b46006c9554fed743df0',), ('5f9d46795c3126674e52becb3a1a517f',), ('8c78d01de3a9009e23d6877a7cc9be20',), ...]
+
+tests/test_temporal_integrity.py:23: AssertionError</failure></testcase><testcase classname="tests.test_temporal_integrity" name="test_timestamp_sequence[order_purchase_timestamp-order_delivered_customer_date]" time="0.067" /><testcase classname="tests.test_temporal_integrity" name="test_timestamp_sequence[order_purchase_timestamp-order_estimated_delivery_date]" time="0.075" /><testcase classname="tests.test_transactions" name="test_transaction_rollback" time="0.001" /><testcase classname="tests.test_transactions" name="test_duplicate_primary_key" time="0.001" /><testcase classname="tests.test_uniqueness" name="test_unique_id[customers]" time="0.181" /><testcase classname="tests.test_uniqueness" name="test_unique_id[orders]" time="0.244" /><testcase classname="tests.test_uniqueness" name="test_unique_id[products]" time="0.059" /><testcase classname="tests.test_uniqueness" name="test_unique_id[sellers]" time="0.006" /></testsuite></testsuites>

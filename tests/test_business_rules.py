@@ -1,5 +1,7 @@
 import pytest
 
+pytestmark = pytest.mark.business
+
 def test_delivered_order_has_timestamp(cursor):
     cursor.execute('''
         SELECT order_id FROM orders WHERE order_status = 'delivered' 

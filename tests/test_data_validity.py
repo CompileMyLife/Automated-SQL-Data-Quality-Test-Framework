@@ -1,10 +1,12 @@
 import pytest
 
+pytestmark = pytest.mark.validity
+
 NON_NEGATIVE_VALUES = [
         ("order_items", "price"),
         ("order_items", "freight_value"),
         ("order_payments", "payment_value"),
-        ("order_payments", "payment_installations"),
+        ("order_payments", "payment_installments"),
     ]
 
 CONSTRAINTS = [
@@ -42,7 +44,7 @@ def test_non_negative_values(cursor, table_name, column):
 def test_valid_order_status(cursor):
     statuses = "('delivered','shipped','canceled','unavailable','invoiced','processing','approved','created')"
 
-    cursor.execute('''
+    cursor.execute(f'''
         SELECT DISTINCT order_status FROM orders WHERE order_status NOT IN {statuses}
         OR order_status IS NULL
     ''')

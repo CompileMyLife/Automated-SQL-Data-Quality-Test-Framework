@@ -1,5 +1,7 @@
 import pytest
 
+pytestmark = pytest.mark.completeness
+
 TABLE_FIELDS = {
         "customers" : [
                 "customer_id",
@@ -67,7 +69,7 @@ TABLE_FIELDS = {
                 "geolocation_city",
                 "geolocation_state"
             ],
-        "product_category_translation": [
+        "product_category_name_translation": [
                 "product_category_name",
                 "product_category_name_english"
             ]

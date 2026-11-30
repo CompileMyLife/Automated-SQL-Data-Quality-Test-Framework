@@ -1,6 +1,8 @@
 import pytest
 import sqlite3
 
+pytestmark = pytest.mark.transaction
+
 @pytest.fixture
 def transactionDB():
     # setup isolated in memory DB

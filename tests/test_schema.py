@@ -1,5 +1,10 @@
 import pytest
 
+pytestmark = [
+        pytest.mark.schema,
+        pytest.mark.smoke
+    ]
+
 # Tables : Columns
 EXPECTED_TABLES = {
         "customers" : [
@@ -68,7 +73,7 @@ EXPECTED_TABLES = {
                 "geolocation_city",
                 "geolocation_state"
             ],
-        "product_category_translation": [
+        "product_category_name_translation": [
                 "product_category_name",
                 "product_category_name_english"
             ]
@@ -77,9 +82,9 @@ EXPECTED_TABLES = {
 
 @pytest.mark.parametrize("table_name", EXPECTED_TABLES.keys())
 def test_table_exists(cursor, table_name):
-    cursor.execute('''
-        SELECT name FROM sqlite_master WHERE type = 'table' AND name = ?
-    ''', (table_name,))
+    cursor.execute(f'''
+        SELECT name FROM sqlite_master WHERE type = "table" AND name = "{table_name}"
+    ''')
 
     result = cursor.fetchone()
 
@@ -88,9 +93,9 @@ def test_table_exists(cursor, table_name):
 
 @pytest.mark.parametrize("table_name, columns", EXPECTED_TABLES.items())
 def test_table_columns(cursor, table_name, columns):
-    cursor.execute('''
-        PRAGMA table_info(?)
-    ''', (table_name,))
+    cursor.execute(f'''
+        PRAGMA table_info({table_name})
+    ''')
 
     result = cursor.fetchall()
 

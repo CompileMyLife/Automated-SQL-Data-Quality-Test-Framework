@@ -1,5 +1,7 @@
 import pytest
 
+pytestmark = pytest.mark.reconciliation
+
 def test_order_payment_reconciliation(cursor):
     cursor.execute('''
         WITH item_totals AS (

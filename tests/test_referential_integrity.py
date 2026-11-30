@@ -1,15 +1,17 @@
 import pytest
 
+pytestmark = pytest.mark.integrity
+
 RELATIONSHIP_MAP = [
         ("customers", "orders", "customer_id"),
-        ("products", "order_items", "product_id")
+        ("products", "order_items", "product_id"),
         ("orders", "order_reviews", "order_id"),
         ("orders", "order_items", "order_id"),
         ("orders", "order_payments", "order_id"),
-        ("sellers", "order_items", "seller_id"),
+        ("sellers", "order_items", "seller_id")
     ]
 
-@pytest.mark.parametrize("parent_table, child_table, foreign_key", RELATIONSHIP_MAP.items())
+@pytest.mark.parametrize("parent_table, child_table, foreign_key", RELATIONSHIP_MAP)
 def test_referential_integrity(cursor, parent_table, child_table, foreign_key):
     cursor.execute(f'''
         SELECT COUNT(*) FROM {child_table} AS child 

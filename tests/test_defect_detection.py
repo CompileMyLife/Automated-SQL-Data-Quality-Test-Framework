@@ -3,6 +3,8 @@ import sqlite3
 
 from src.validator import find_invalid_review_scores
 
+pytestmark = pytest.mark.defect
+
 INVALID_SCORES = [
         -1,
         0,

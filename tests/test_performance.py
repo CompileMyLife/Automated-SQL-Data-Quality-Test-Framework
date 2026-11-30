@@ -3,7 +3,7 @@ import pytest
 
 @pytest.mark.performance
 def test_order_join_performance(cursor):
-    start_time = perf_counter()
+    start_t = perf_counter()
 
     cursor.execute('''
         SELECT

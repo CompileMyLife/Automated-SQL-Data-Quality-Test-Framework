@@ -1,5 +1,7 @@
 import pytest
 
+pytestmark = pytest.mark.temporal
+
 TIMESTAMP_SEQUENCES = [
         ("order_purchase_timestamp", "order_approved_at"),
         ("order_approved_at", "order_delivered_carrier_date"),
