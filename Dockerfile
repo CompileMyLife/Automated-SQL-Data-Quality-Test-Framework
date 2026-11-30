@@ -18,6 +18,6 @@ RUN pip install --no-cache-dir -r requirements.txt
 # copy project into container
 COPY . .
 
-RUN mkdir -p database reports
+RUN mkdir -p database docs
 
 ENTRYPOINT ["bash", "run_qualifications"]

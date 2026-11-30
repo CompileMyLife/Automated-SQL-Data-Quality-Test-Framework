@@ -6,7 +6,7 @@ echo "======================================"
 echo "Starting Olist database ingestion"
 echo "======================================"
 
-python3 -m src.populate
+python3 src/populate.py
 
 echo "======================================"
 echo "Starting database qualification"

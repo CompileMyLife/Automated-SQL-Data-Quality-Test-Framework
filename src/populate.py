@@ -3,7 +3,7 @@ import pandas as pd
 import sqlite3
 
 from pathlib import Path
-from src.database import getConnection
+from database import getConnection
 
 ROOT = Path(__file__).resolve().parents[1]
 DATABASE_DIR = ROOT / "database"
@@ -64,3 +64,6 @@ def loadData():
     conn = getConnection(DATABASE_PATH)
 
     populateDB(db_path, conn)
+
+if __name__ == "__main__":
+    laodData()
