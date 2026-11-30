@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+
+set -e
+
+echo "======================================"
+echo "Starting Olist database ingestion"
+echo "======================================"
+
+python3 -m src.populate
+
+echo "======================================"
+echo "Starting database qualification"
+echo "======================================"
+
+mkdir -p docs
+
+python3 -m pytest "$@" \
+    --junitxml=docs/index.xml \
+        --html=docs/index.html \
+            --self-contained-html

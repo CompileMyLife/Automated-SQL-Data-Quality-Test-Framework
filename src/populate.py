@@ -3,7 +3,7 @@ import pandas as pd
 import sqlite3
 
 from pathlib import Path
-from database import getConnection
+from src.database import getConnection
 
 ROOT = Path(__file__).resolve().parents[1]
 DATABASE_DIR = ROOT / "database"

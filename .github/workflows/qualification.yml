@@ -1,0 +1,92 @@
+name: Olist Database Qualification
+
+on:
+  push:
+    branches: [main]
+
+  pull_request:
+    branches: [main]
+
+  workflow_dispatch:
+
+  permissions:
+    contents: read
+
+  jobs:
+    qualification:
+      name: Olist SQLite Qualification
+      runs-on: ubuntu-latest
+      timeout-minutes: 30
+
+      outputs:
+        pages_ready: ${{ steps.upload_pages.outcome == 'success' }}
+
+      steps:
+        - name: Checkout Repo
+          uses: actions/checkout@v6
+
+        - name: Verify Docker Installation
+          run: docker --version
+
+        - name: Create docs directory
+          run: mkdir -p docs
+
+        - name: Build Docker image
+          run: docker build -t qa-framework .
+
+        - name: Execute Olist Qualification
+          run: |
+           docker run --rm \
+            -v "${{ github.workspace }}/docs/:/app/docs" qa-framework
+
+        - name: Upload qualification reports
+          if: always()
+          uses: actions/upload-artifact@v7
+          with:
+            name: olist-qualification-reports
+            path: |
+              docs/index.xml
+              docs/index.html
+            retention-days: 30
+
+        - name: Prepare Github Pages
+          id: prepare_pages
+          if: ${{ !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+          run: |
+            if [ -s docs/index.html ]; then
+              mkdir -p public
+              cp docs/index.html public/index.html
+              echo "report_ready=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "report_ready=false" >> "$GITHUB_OUTPUT"
+            fi
+
+        - name: Upload Github Pages artifact
+          id: upload_pages
+          if: ${{ !cancelled() && steps.prepare_pages.outputs.report_ready == 'true' }}
+          uses: actions/upload-pages-artifact@v4
+          with:
+            path: public/
+
+    deploy:
+      name: Deploy Qualification Report
+      needs: qualification
+      if: ${{ !cancelled() && needs.qualification.outputs.pages_ready == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+      runs-on: ubuntu-latest
+
+      permissions:
+        pages: write
+        id-token: write
+
+      concurrency:
+        group: github-pages
+        cancel-in-progress: false
+
+      environment:
+        name: github-pages
+        url: ${{ steps.deployment.outputs.page_url }}
+
+      steps:
+        - name: Deploy to GitHub Pages
+          id: deployment
+          uses: actions/deploy-pages@v4
